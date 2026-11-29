@@ -1,0 +1,148 @@
+/* Doctor Page */
+.doctor-page {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  max-width: 800px;
+}
+
+.doctor-header {
+  margin-bottom: 3rem;
+}
+
+.doctor-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Location Bar */
+.location-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: white;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 3rem;
+  border: 1px solid var(--border-color);
+}
+
+.location-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  color: var(--text-main);
+  background: transparent;
+}
+
+/* Doctors List */
+.doctors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.doctor-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.doctor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 640px) {
+  .doctor-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.doctor-info {
+  flex: 1;
+}
+
+.doctor-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.doctor-header-row h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.specialty {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--bg-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+}
+
+.rating-score {
+  font-weight: 600;
+}
+
+.review-count {
+  color: var(--text-muted);
+}
+
+.doctor-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.distance {
+  color: var(--text-muted);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.doctor-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .doctor-actions {
+    flex-direction: column;
+  }
+}
+
+.action-btn {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
