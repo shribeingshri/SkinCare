@@ -1,0 +1,205 @@
+{
+  "classes": [
+    "basal_cell_carcinoma",
+    "melanoma",
+    "nevus",
+    "seborrheic_keratosis"
+  ],
+  "class_to_idx": {
+    "basal_cell_carcinoma": 0,
+    "melanoma": 1,
+    "nevus": 2,
+    "seborrheic_keratosis": 3
+  },
+  "overall_accuracy": 25.0,
+  "macro_precision": 0.1875,
+  "macro_recall": 0.25,
+  "macro_f1": 0.1909,
+  "weighted_f1": 0.1909,
+  "per_class_accuracy": {
+    "basal_cell_carcinoma": 0.0,
+    "melanoma": 16.67,
+    "nevus": 66.67,
+    "seborrheic_keratosis": 16.67
+  },
+  "class_metrics": {
+    "basal_cell_carcinoma": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 6,
+      "tp": 0,
+      "fp": 0,
+      "fn": 6,
+      "tn": 18
+    },
+    "melanoma": {
+      "precision": 0.25,
+      "recall": 0.1667,
+      "f1_score": 0.2,
+      "support": 6,
+      "tp": 1,
+      "fp": 3,
+      "fn": 5,
+      "tn": 15
+    },
+    "nevus": {
+      "precision": 0.25,
+      "recall": 0.6667,
+      "f1_score": 0.3636,
+      "support": 6,
+      "tp": 4,
+      "fp": 12,
+      "fn": 2,
+      "tn": 6
+    },
+    "seborrheic_keratosis": {
+      "precision": 0.25,
+      "recall": 0.1667,
+      "f1_score": 0.2,
+      "support": 6,
+      "tp": 1,
+      "fp": 3,
+      "fn": 5,
+      "tn": 15
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      1,
+      4,
+      1
+    ],
+    [
+      0,
+      1,
+      4,
+      1
+    ],
+    [
+      0,
+      1,
+      4,
+      1
+    ],
+    [
+      0,
+      1,
+      4,
+      1
+    ]
+  ],
+  "misclassified_count": 18,
+  "misclassified_examples": [
+    {
+      "index": 0,
+      "true": "basal_cell_carcinoma",
+      "predicted": "nevus",
+      "confidence": 0.2634
+    },
+    {
+      "index": 1,
+      "true": "basal_cell_carcinoma",
+      "predicted": "nevus",
+      "confidence": 0.2685
+    },
+    {
+      "index": 2,
+      "true": "basal_cell_carcinoma",
+      "predicted": "nevus",
+      "confidence": 0.3061
+    },
+    {
+      "index": 3,
+      "true": "basal_cell_carcinoma",
+      "predicted": "melanoma",
+      "confidence": 0.2669
+    },
+    {
+      "index": 4,
+      "true": "basal_cell_carcinoma",
+      "predicted": "nevus",
+      "confidence": 0.2668
+    },
+    {
+      "index": 5,
+      "true": "basal_cell_carcinoma",
+      "predicted": "seborrheic_keratosis",
+      "confidence": 0.2613
+    },
+    {
+      "index": 6,
+      "true": "melanoma",
+      "predicted": "nevus",
+      "confidence": 0.2634
+    },
+    {
+      "index": 7,
+      "true": "melanoma",
+      "predicted": "nevus",
+      "confidence": 0.2685
+    },
+    {
+      "index": 8,
+      "true": "melanoma",
+      "predicted": "nevus",
+      "confidence": 0.3061
+    },
+    {
+      "index": 10,
+      "true": "melanoma",
+      "predicted": "nevus",
+      "confidence": 0.2668
+    },
+    {
+      "index": 11,
+      "true": "melanoma",
+      "predicted": "seborrheic_keratosis",
+      "confidence": 0.2613
+    },
+    {
+      "index": 15,
+      "true": "nevus",
+      "predicted": "melanoma",
+      "confidence": 0.2669
+    },
+    {
+      "index": 17,
+      "true": "nevus",
+      "predicted": "seborrheic_keratosis",
+      "confidence": 0.2613
+    },
+    {
+      "index": 18,
+      "true": "seborrheic_keratosis",
+      "predicted": "nevus",
+      "confidence": 0.2634
+    },
+    {
+      "index": 19,
+      "true": "seborrheic_keratosis",
+      "predicted": "nevus",
+      "confidence": 0.2685
+    },
+    {
+      "index": 20,
+      "true": "seborrheic_keratosis",
+      "predicted": "nevus",
+      "confidence": 0.3061
+    },
+    {
+      "index": 21,
+      "true": "seborrheic_keratosis",
+      "predicted": "melanoma",
+      "confidence": 0.2669
+    },
+    {
+      "index": 22,
+      "true": "seborrheic_keratosis",
+      "predicted": "nevus",
+      "confidence": 0.2668
+    }
+  ],
+  "total_test_samples": 24
+}

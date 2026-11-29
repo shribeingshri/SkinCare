@@ -1,0 +1,19 @@
+{
+  "model_path": "/Users/shriii/Desktop/Skin Detecter AI upload /server/ml/best_model.pth",
+  "n_runs": 20,
+  "device": "mps",
+  "model_size_mb": 41.35,
+  "parameter_count": 0,
+  "trainable_parameters": 0,
+  "average_preprocess_ms": 0.0,
+  "average_inference_ms": 0.0,
+  "average_pipeline_ms": 0.0,
+  "std_inference_ms": 0.0,
+  "min_inference_ms": 0.0,
+  "max_inference_ms": 0.0,
+  "ram_before_mb": 274.94,
+  "ram_after_mb": 0.0,
+  "skipped": true,
+  "reason": "Error(s) in loading state_dict for EfficientNet:\n\tsize mismatch for classifier.1.weight: copying a param with shape torch.Size([4, 1536]) from checkpoint, the shape in current model is torch.Size([10, 1536]).\n\tsize mismatch for classifier.1.bias: copying a param with shape torch.Size([4]) from checkpoint, the shape in current model is torch.Size([10]).",
+  "benchmarked_at": "2026-07-11T20:47:10"
+}

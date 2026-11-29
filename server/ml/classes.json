@@ -1,0 +1,39 @@
+{
+  "class_to_idx": {
+    "atopic_dermatitis": 0,
+    "basal_cell_carcinoma": 1,
+    "benign_keratosis": 2,
+    "eczema": 3,
+    "melanocytic_nevus": 4,
+    "melanoma": 5,
+    "psoriasis": 6,
+    "seborrheic_keratosis": 7,
+    "tinea": 8,
+    "warts": 9
+  },
+  "idx_to_class": {
+    "0": "atopic_dermatitis",
+    "1": "basal_cell_carcinoma",
+    "2": "benign_keratosis",
+    "3": "eczema",
+    "4": "melanocytic_nevus",
+    "5": "melanoma",
+    "6": "psoriasis",
+    "7": "seborrheic_keratosis",
+    "8": "tinea",
+    "9": "warts"
+  },
+  "num_classes": 10,
+  "classes_ordered": [
+    "atopic_dermatitis",
+    "basal_cell_carcinoma",
+    "benign_keratosis",
+    "eczema",
+    "melanocytic_nevus",
+    "melanoma",
+    "psoriasis",
+    "seborrheic_keratosis",
+    "tinea",
+    "warts"
+  ]
+}
