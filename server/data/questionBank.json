@@ -1,0 +1,1045 @@
+{
+  "_meta": {
+    "version": "2.0.0",
+    "description": "Clinically structured, adaptive question bank covering all 10 supported skin condition classes in log-odds delta space."
+  },
+
+  "q_size_change": {
+    "category": "neoplastic",
+    "text": "Has this skin lesion changed in size, shape, or color recently?",
+    "type": "single",
+    "answer_options": [
+      "Yes — growing rapidly (over weeks or a few months)",
+      "Yes — growing slowly (over many months or years)",
+      "No — stable for a long time",
+      "It seems smaller or is fading",
+      "Not sure / Can't tell"
+    ],
+    "uncertainty_tokens": ["Not sure / Can't tell"],
+    "reason_template": "Rate of growth helps distinguish rapidly evolving lesions (such as melanoma or spreading infections) from stable benign growths.",
+    "info_gain_targets": ["melanoma", "basal_cell_carcinoma", "melanocytic_nevus", "seborrheic_keratosis", "benign_keratosis"],
+    "priority_score": 0.92,
+    "contradicts": {
+      "Yes — growing rapidly (over weeks or a few months)": ["No — stable for a long time", "It seems smaller or is fading"],
+      "No — stable for a long time": ["Yes — growing rapidly (over weeks or a few months)"]
+    },
+    "red_flag_answers": ["Yes — growing rapidly (over weeks or a few months)"],
+    "red_flag_type": "rapid_growth",
+    "evidence": {
+      "Yes — growing rapidly (over weeks or a few months)": {
+        "melanoma": 0.55,
+        "basal_cell_carcinoma": 0.18,
+        "squamous_cell_carcinoma": 0.40,
+        "tinea": 0.25,
+        "melanocytic_nevus": -0.45,
+        "nevus": -0.45,
+        "seborrheic_keratosis": -0.25,
+        "benign_keratosis": -0.25,
+        "dermatofibroma": -0.30
+      },
+      "Yes — growing slowly (over many months or years)": {
+        "basal_cell_carcinoma": 0.30,
+        "melanoma": 0.18,
+        "seborrheic_keratosis": 0.20,
+        "benign_keratosis": 0.18,
+        "warts": 0.15,
+        "melanocytic_nevus": -0.10,
+        "nevus": -0.10
+      },
+      "No — stable for a long time": {
+        "melanoma": -0.42,
+        "squamous_cell_carcinoma": -0.30,
+        "melanocytic_nevus": 0.35,
+        "nevus": 0.35,
+        "seborrheic_keratosis": 0.25,
+        "benign_keratosis": 0.22,
+        "dermatofibroma": 0.25,
+        "tinea": -0.20
+      },
+      "It seems smaller or is fading": {
+        "melanoma": -0.40,
+        "eczema": 0.15,
+        "atopic_dermatitis": 0.15,
+        "melanocytic_nevus": 0.10,
+        "nevus": 0.10
+      },
+      "Not sure / Can't tell": {}
+    }
+  },
+
+  "q_bleeding": {
+    "category": "neoplastic",
+    "text": "Does this lesion bleed, ooze, or form an open crust easily?",
+    "type": "single",
+    "answer_options": [
+      "Yes — it bleeds with minor contact",
+      "Yes — it bleeds when scratched or rubbed",
+      "Occasionally",
+      "No — it has never bled",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Easy bleeding or non-healing crusting is an important warning sign for basal cell carcinoma and melanoma compared with stable benign lesions.",
+    "info_gain_targets": ["basal_cell_carcinoma", "melanoma", "melanocytic_nevus", "benign_keratosis", "seborrheic_keratosis"],
+    "priority_score": 0.90,
+    "contradicts": {},
+    "red_flag_answers": ["Yes — it bleeds with minor contact", "Yes — it bleeds when scratched or rubbed"],
+    "red_flag_type": "bleeding",
+    "evidence": {
+      "Yes — it bleeds with minor contact": {
+        "basal_cell_carcinoma": 0.60,
+        "melanoma": 0.42,
+        "squamous_cell_carcinoma": 0.45,
+        "melanocytic_nevus": -0.45,
+        "nevus": -0.45,
+        "seborrheic_keratosis": -0.30,
+        "benign_keratosis": -0.30,
+        "tinea": -0.25
+      },
+      "Yes — it bleeds when scratched or rubbed": {
+        "basal_cell_carcinoma": 0.35,
+        "melanoma": 0.22,
+        "eczema": 0.18,
+        "atopic_dermatitis": 0.18,
+        "psoriasis": 0.15,
+        "melanocytic_nevus": -0.20,
+        "nevus": -0.20
+      },
+      "Occasionally": {
+        "basal_cell_carcinoma": 0.15,
+        "melanoma": 0.10,
+        "psoriasis": 0.10
+      },
+      "No — it has never bled": {
+        "basal_cell_carcinoma": -0.38,
+        "melanoma": -0.25,
+        "squamous_cell_carcinoma": -0.30,
+        "melanocytic_nevus": 0.25,
+        "nevus": 0.25,
+        "seborrheic_keratosis": 0.18,
+        "benign_keratosis": 0.18,
+        "tinea": 0.15,
+        "warts": 0.12
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_border_regularity": {
+    "category": "neoplastic",
+    "text": "How would you describe the edges or border of this lesion?",
+    "type": "single",
+    "answer_options": [
+      "Irregular, jagged, or notched edges",
+      "Slightly uneven but mostly round",
+      "Smooth, well-defined round or oval shape",
+      "Rolled or raised border around a central dip",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Border shape helps separate irregular melanocytic lesions and rolled-edge basal cell carcinomas from smooth benign moles.",
+    "info_gain_targets": ["melanoma", "melanocytic_nevus", "basal_cell_carcinoma", "benign_keratosis"],
+    "priority_score": 0.88,
+    "contradicts": {
+      "Irregular, jagged, or notched edges": ["Smooth, well-defined round or oval shape"]
+    },
+    "red_flag_answers": ["Irregular, jagged, or notched edges"],
+    "red_flag_type": "irregular_border",
+    "evidence": {
+      "Irregular, jagged, or notched edges": {
+        "melanoma": 0.55,
+        "squamous_cell_carcinoma": 0.20,
+        "melanocytic_nevus": -0.45,
+        "nevus": -0.45,
+        "benign_keratosis": -0.15,
+        "seborrheic_keratosis": -0.15
+      },
+      "Slightly uneven but mostly round": {
+        "melanoma": 0.15,
+        "seborrheic_keratosis": 0.15,
+        "benign_keratosis": 0.15,
+        "melanocytic_nevus": -0.08,
+        "nevus": -0.08
+      },
+      "Smooth, well-defined round or oval shape": {
+        "melanoma": -0.45,
+        "melanocytic_nevus": 0.35,
+        "nevus": 0.35,
+        "seborrheic_keratosis": 0.15,
+        "benign_keratosis": 0.15,
+        "warts": 0.15
+      },
+      "Rolled or raised border around a central dip": {
+        "basal_cell_carcinoma": 0.65,
+        "melanoma": -0.15,
+        "melanocytic_nevus": -0.25,
+        "nevus": -0.25,
+        "tinea": 0.10
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_color_description": {
+    "category": "neoplastic",
+    "text": "Which best describes the color of this lesion?",
+    "type": "single",
+    "answer_options": [
+      "Multiple colors — shades of brown, black, red, white, or blue mixed",
+      "Uniform dark brown or black",
+      "Uniform tan or light brown",
+      "Pink, red, or flesh-colored",
+      "Pearly or translucent (glassy appearance)"
+    ],
+    "uncertainty_tokens": [],
+    "reason_template": "Color pattern distinguishes multi-toned melanoma and pearly basal cell carcinoma from uniform moles or red inflammatory rashes.",
+    "info_gain_targets": ["melanoma", "melanocytic_nevus", "basal_cell_carcinoma", "seborrheic_keratosis", "benign_keratosis"],
+    "priority_score": 0.87,
+    "contradicts": {},
+    "red_flag_answers": ["Multiple colors — shades of brown, black, red, white, or blue mixed"],
+    "red_flag_type": "multiple_colors",
+    "evidence": {
+      "Multiple colors — shades of brown, black, red, white, or blue mixed": {
+        "melanoma": 0.58,
+        "melanocytic_nevus": -0.45,
+        "nevus": -0.45,
+        "seborrheic_keratosis": -0.20,
+        "benign_keratosis": -0.20
+      },
+      "Uniform dark brown or black": {
+        "seborrheic_keratosis": 0.30,
+        "melanocytic_nevus": 0.25,
+        "nevus": 0.25,
+        "benign_keratosis": 0.20,
+        "melanoma": -0.05
+      },
+      "Uniform tan or light brown": {
+        "melanocytic_nevus": 0.35,
+        "nevus": 0.35,
+        "benign_keratosis": 0.25,
+        "seborrheic_keratosis": 0.15,
+        "melanoma": -0.30
+      },
+      "Pink, red, or flesh-colored": {
+        "eczema": 0.25,
+        "atopic_dermatitis": 0.25,
+        "psoriasis": 0.25,
+        "tinea": 0.22,
+        "warts": 0.18,
+        "basal_cell_carcinoma": 0.12,
+        "melanoma": -0.18,
+        "seborrheic_keratosis": -0.20
+      },
+      "Pearly or translucent (glassy appearance)": {
+        "basal_cell_carcinoma": 0.68,
+        "melanocytic_nevus": -0.35,
+        "nevus": -0.35,
+        "melanoma": -0.25,
+        "seborrheic_keratosis": -0.30
+      }
+    }
+  },
+
+  "q_stuck_on_appearance": {
+    "category": "keratosis",
+    "text": "Does the spot look waxy or 'stuck onto' the top of the skin like a tiny crust or candle wax drop?",
+    "type": "single",
+    "answer_options": [
+      "Yes — waxy, crumbly, or 'stuck-on' surface",
+      "Flat or only slightly rough patch (not waxy)",
+      "No — smooth and embedded inside the skin",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "A 'stuck-on' waxy texture strongly points toward benign seborrheic keratosis rather than melanoma or an ordinary mole.",
+    "info_gain_targets": ["seborrheic_keratosis", "benign_keratosis", "melanoma", "melanocytic_nevus"],
+    "priority_score": 0.84,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — waxy, crumbly, or 'stuck-on' surface": {
+        "seborrheic_keratosis": 0.60,
+        "benign_keratosis": 0.28,
+        "melanoma": -0.32,
+        "melanocytic_nevus": -0.28,
+        "nevus": -0.28
+      },
+      "Flat or only slightly rough patch (not waxy)": {
+        "benign_keratosis": 0.42,
+        "seborrheic_keratosis": -0.12,
+        "basal_cell_carcinoma": 0.08
+      },
+      "No — smooth and embedded inside the skin": {
+        "melanocytic_nevus": 0.28,
+        "nevus": 0.28,
+        "melanoma": 0.18,
+        "seborrheic_keratosis": -0.35
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_ring_shape": {
+    "category": "fungal",
+    "text": "Is the affected area circular or ring-shaped, with a clearer center and a raised or scaly outer edge?",
+    "type": "single",
+    "answer_options": [
+      "Yes — clear ring or arc shape with scaly edge",
+      "Somewhat round, but uniformly red/scaly inside",
+      "No — irregular patches without a ring border",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "An expanding ring-shaped border with central clearing is classic for fungal tinea infections rather than eczema or psoriasis.",
+    "info_gain_targets": ["tinea", "eczema", "psoriasis", "atopic_dermatitis"],
+    "priority_score": 0.90,
+    "contradicts": {
+      "Yes — clear ring or arc shape with scaly edge": ["No — irregular patches without a ring border"]
+    },
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — clear ring or arc shape with scaly edge": {
+        "tinea": 0.72,
+        "eczema": -0.38,
+        "atopic_dermatitis": -0.40,
+        "psoriasis": -0.28,
+        "warts": -0.35
+      },
+      "Somewhat round, but uniformly red/scaly inside": {
+        "psoriasis": 0.35,
+        "eczema": 0.22,
+        "tinea": 0.15
+      },
+      "No — irregular patches without a ring border": {
+        "tinea": -0.42,
+        "eczema": 0.30,
+        "atopic_dermatitis": 0.32,
+        "psoriasis": 0.22
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_spreading_border": {
+    "category": "fungal",
+    "text": "Has the rash been spreading outward or forming new nearby patches over days to weeks?",
+    "type": "single",
+    "answer_options": [
+      "Yes — steadily spreading outward at the edges",
+      "Yes — flaring up in multiple spots at once",
+      "No — staying in the same localized spot",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Outward edge expansion is characteristic of superficial fungal infections, whereas eczema tends to flare in patches.",
+    "info_gain_targets": ["tinea", "eczema", "atopic_dermatitis", "psoriasis"],
+    "priority_score": 0.82,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — steadily spreading outward at the edges": {
+        "tinea": 0.55,
+        "eczema": 0.08,
+        "psoriasis": 0.08,
+        "warts": -0.25,
+        "melanocytic_nevus": -0.35
+      },
+      "Yes — flaring up in multiple spots at once": {
+        "atopic_dermatitis": 0.42,
+        "eczema": 0.38,
+        "psoriasis": 0.30,
+        "tinea": -0.15
+      },
+      "No — staying in the same localized spot": {
+        "tinea": -0.30,
+        "warts": 0.30,
+        "seborrheic_keratosis": 0.20,
+        "melanocytic_nevus": 0.20
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_moisture_exposure": {
+    "category": "fungal",
+    "text": "Is the rash in a warm, moist area (feet, toes, groin, skin folds) or after gym/pool/pet contact?",
+    "type": "single",
+    "answer_options": [
+      "Yes — warm/moist skin fold, feet, or groin area",
+      "Yes — recent locker room, pool, or pet exposure",
+      "No — dry exposed skin (arms, legs, face, scalp)",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Fungal infections thrive in warm, damp skin folds or after shared-surface and pet contact.",
+    "info_gain_targets": ["tinea", "eczema", "psoriasis", "atopic_dermatitis"],
+    "priority_score": 0.82,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — warm/moist skin fold, feet, or groin area": {
+        "tinea": 0.62,
+        "psoriasis": -0.25,
+        "atopic_dermatitis": -0.10,
+        "benign_keratosis": -0.30
+      },
+      "Yes — recent locker room, pool, or pet exposure": {
+        "tinea": 0.50,
+        "warts": 0.25,
+        "psoriasis": -0.20,
+        "eczema": -0.15
+      },
+      "No — dry exposed skin (arms, legs, face, scalp)": {
+        "tinea": -0.28,
+        "psoriasis": 0.22,
+        "eczema": 0.22,
+        "atopic_dermatitis": 0.18
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_silvery_scales": {
+    "category": "inflammatory",
+    "text": "Are the patches thick, sharply outlined red plaques with silvery-white flaking scales?",
+    "type": "single",
+    "answer_options": [
+      "Yes — thick red plaques with silvery-white scales",
+      "Mild fine dry flaking without thick plaques",
+      "Peeling or scaling mainly along an outer ring",
+      "No scaling at all",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Well-demarcated thick plaques with silvery-white scales are the clinical hallmark of plaque psoriasis, distinguishing it from eczema and tinea.",
+    "info_gain_targets": ["psoriasis", "eczema", "atopic_dermatitis", "tinea"],
+    "priority_score": 0.89,
+    "contradicts": {
+      "Yes — thick red plaques with silvery-white scales": ["No scaling at all"]
+    },
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — thick red plaques with silvery-white scales": {
+        "psoriasis": 0.72,
+        "eczema": -0.28,
+        "atopic_dermatitis": -0.32,
+        "tinea": -0.25,
+        "warts": -0.25
+      },
+      "Mild fine dry flaking without thick plaques": {
+        "eczema": 0.45,
+        "atopic_dermatitis": 0.42,
+        "psoriasis": -0.20,
+        "tinea": 0.12
+      },
+      "Peeling or scaling mainly along an outer ring": {
+        "tinea": 0.58,
+        "psoriasis": -0.25,
+        "eczema": -0.15
+      },
+      "No scaling at all": {
+        "psoriasis": -0.55,
+        "tinea": -0.30,
+        "eczema": -0.25,
+        "melanocytic_nevus": 0.20,
+        "warts": 0.12
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_dry_cracked": {
+    "category": "inflammatory",
+    "text": "Does the skin become very dry, cracked, leathery, or occasionally weep clear fluid?",
+    "type": "single",
+    "answer_options": [
+      "Yes — very dry, cracked, or leathery skin",
+      "Yes — red, irritated, and occasionally oozing/weeping",
+      "No — dry silvery scales or firm bump instead",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Skin dryness, cracking, and oozing from barrier breakdown strongly point toward eczema or atopic dermatitis.",
+    "info_gain_targets": ["eczema", "atopic_dermatitis", "psoriasis", "tinea"],
+    "priority_score": 0.85,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — very dry, cracked, or leathery skin": {
+        "atopic_dermatitis": 0.52,
+        "eczema": 0.48,
+        "psoriasis": 0.10,
+        "tinea": -0.18
+      },
+      "Yes — red, irritated, and occasionally oozing/weeping": {
+        "eczema": 0.48,
+        "atopic_dermatitis": 0.45,
+        "psoriasis": -0.20,
+        "tinea": -0.10
+      },
+      "No — dry silvery scales or firm bump instead": {
+        "atopic_dermatitis": -0.35,
+        "eczema": -0.32,
+        "psoriasis": 0.30,
+        "warts": 0.25,
+        "seborrheic_keratosis": 0.20
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_periodic_flares": {
+    "category": "inflammatory",
+    "text": "Does this condition come and go in periodic flare-ups (for example in dry weather or stress)?",
+    "type": "single",
+    "answer_options": [
+      "Yes — recurring flares in similar spots over months/years",
+      "New episode that started recently and hasn't flared before",
+      "No — it's a single persistent spot that doesn't come and go",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Chronic relapsing flares characterize atopic dermatitis, eczema, and psoriasis, unlike acute tinea or solitary growths.",
+    "info_gain_targets": ["atopic_dermatitis", "eczema", "psoriasis", "tinea"],
+    "priority_score": 0.80,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — recurring flares in similar spots over months/years": {
+        "atopic_dermatitis": 0.50,
+        "psoriasis": 0.42,
+        "eczema": 0.38,
+        "tinea": -0.35,
+        "warts": -0.25
+      },
+      "New episode that started recently and hasn't flared before": {
+        "tinea": 0.38,
+        "eczema": 0.15,
+        "atopic_dermatitis": -0.18,
+        "psoriasis": -0.20
+      },
+      "No — it's a single persistent spot that doesn't come and go": {
+        "warts": 0.30,
+        "seborrheic_keratosis": 0.25,
+        "benign_keratosis": 0.25,
+        "basal_cell_carcinoma": 0.25,
+        "atopic_dermatitis": -0.35,
+        "eczema": -0.25
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_triggers_allergy": {
+    "category": "inflammatory",
+    "text": "Do soaps, detergents, fabrics, or allergies/asthma seem linked to your skin symptoms?",
+    "type": "single",
+    "answer_options": [
+      "Yes — worsens with soaps/irritants, or I have allergies/asthma",
+      "No known triggers or allergic history",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Irritant triggers and personal/family history of asthma or hay fever strongly favor atopic dermatitis and eczema.",
+    "info_gain_targets": ["atopic_dermatitis", "eczema", "psoriasis", "tinea"],
+    "priority_score": 0.81,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — worsens with soaps/irritants, or I have allergies/asthma": {
+        "atopic_dermatitis": 0.60,
+        "eczema": 0.45,
+        "psoriasis": -0.25,
+        "tinea": -0.35
+      },
+      "No known triggers or allergic history": {
+        "atopic_dermatitis": -0.30,
+        "eczema": -0.15,
+        "psoriasis": 0.22,
+        "tinea": 0.20
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_wart_surface": {
+    "category": "viral",
+    "text": "Does the growth feel like a firm, rough, grainy bump—possibly with tiny black pinpoint dots?",
+    "type": "single",
+    "answer_options": [
+      "Yes — rough, grainy bump with or without tiny black dots",
+      "Waxy or crumbly stuck-on brown plaque",
+      "Flat scaly rash rather than a raised firm bump",
+      "Smooth dome-shaped pigmented mole",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "A hyperkeratotic grainy papule with pinpoint dots distinguishes viral warts from flat rashes and seborrheic keratoses.",
+    "info_gain_targets": ["warts", "seborrheic_keratosis", "benign_keratosis", "melanocytic_nevus"],
+    "priority_score": 0.86,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — rough, grainy bump with or without tiny black dots": {
+        "warts": 0.72,
+        "seborrheic_keratosis": 0.15,
+        "benign_keratosis": -0.20,
+        "melanocytic_nevus": -0.35,
+        "tinea": -0.35,
+        "eczema": -0.40
+      },
+      "Waxy or crumbly stuck-on brown plaque": {
+        "seborrheic_keratosis": 0.55,
+        "benign_keratosis": 0.25,
+        "warts": -0.25
+      },
+      "Flat scaly rash rather than a raised firm bump": {
+        "warts": -0.55,
+        "tinea": 0.30,
+        "eczema": 0.30,
+        "psoriasis": 0.28
+      },
+      "Smooth dome-shaped pigmented mole": {
+        "melanocytic_nevus": 0.42,
+        "nevus": 0.42,
+        "warts": -0.45,
+        "seborrheic_keratosis": -0.25
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_itching": {
+    "category": "general",
+    "text": "Is the affected area itchy?",
+    "type": "single",
+    "answer_options": [
+      "Yes — intensely or persistently itchy",
+      "Yes — mildly or occasionally itchy",
+      "No — not itchy at all",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Persistent itching is a central symptom of eczema, atopic dermatitis, tinea, and psoriasis, whereas warts and benign moles are rarely itchy.",
+    "info_gain_targets": ["atopic_dermatitis", "eczema", "tinea", "psoriasis", "warts", "melanocytic_nevus"],
+    "priority_score": 0.80,
+    "contradicts": {
+      "Yes — intensely or persistently itchy": ["No — not itchy at all"],
+      "No — not itchy at all": ["Yes — intensely or persistently itchy"]
+    },
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — intensely or persistently itchy": {
+        "atopic_dermatitis": 0.50,
+        "eczema": 0.42,
+        "tinea": 0.40,
+        "psoriasis": 0.28,
+        "warts": -0.40,
+        "melanocytic_nevus": -0.30,
+        "nevus": -0.30,
+        "benign_keratosis": -0.15
+      },
+      "Yes — mildly or occasionally itchy": {
+        "eczema": 0.22,
+        "psoriasis": 0.22,
+        "tinea": 0.20,
+        "atopic_dermatitis": 0.15,
+        "seborrheic_keratosis": 0.10,
+        "melanoma": 0.08
+      },
+      "No — not itchy at all": {
+        "atopic_dermatitis": -0.55,
+        "eczema": -0.45,
+        "tinea": -0.45,
+        "psoriasis": -0.25,
+        "warts": 0.35,
+        "melanocytic_nevus": 0.28,
+        "nevus": 0.28,
+        "seborrheic_keratosis": 0.20,
+        "benign_keratosis": 0.20,
+        "basal_cell_carcinoma": 0.10
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_surface_texture": {
+    "category": "general",
+    "text": "What does the surface of the affected area feel like?",
+    "type": "single",
+    "answer_options": [
+      "Rough, dry, or flaky/scaly",
+      "Waxy, smooth, or shiny",
+      "Hard, rough, or wart-like bump",
+      "Flat and smooth",
+      "Crusty, scabbed, or ulcerated (open sore)"
+    ],
+    "uncertainty_tokens": [],
+    "reason_template": "Surface texture helps differentiate scaly rashes, hyperkeratotic warts, shiny BCC nodules, and smooth pigmented lesions.",
+    "info_gain_targets": ["psoriasis", "eczema", "tinea", "warts", "seborrheic_keratosis", "basal_cell_carcinoma", "melanocytic_nevus"],
+    "priority_score": 0.79,
+    "contradicts": {},
+    "red_flag_answers": ["Crusty, scabbed, or ulcerated (open sore)"],
+    "red_flag_type": "ulceration",
+    "evidence": {
+      "Rough, dry, or flaky/scaly": {
+        "psoriasis": 0.38,
+        "eczema": 0.35,
+        "atopic_dermatitis": 0.32,
+        "tinea": 0.28,
+        "benign_keratosis": 0.22,
+        "actinic_keratosis": 0.40,
+        "melanocytic_nevus": -0.30,
+        "nevus": -0.30,
+        "melanoma": -0.20
+      },
+      "Waxy, smooth, or shiny": {
+        "basal_cell_carcinoma": 0.42,
+        "seborrheic_keratosis": 0.20,
+        "psoriasis": -0.30,
+        "tinea": -0.25
+      },
+      "Hard, rough, or wart-like bump": {
+        "warts": 0.55,
+        "seborrheic_keratosis": 0.42,
+        "eczema": -0.35,
+        "tinea": -0.30,
+        "melanocytic_nevus": -0.25
+      },
+      "Flat and smooth": {
+        "melanocytic_nevus": 0.30,
+        "nevus": 0.30,
+        "melanoma": 0.12,
+        "warts": -0.45,
+        "psoriasis": -0.35
+      },
+      "Crusty, scabbed, or ulcerated (open sore)": {
+        "basal_cell_carcinoma": 0.40,
+        "squamous_cell_carcinoma": 0.45,
+        "melanoma": 0.25,
+        "melanocytic_nevus": -0.40,
+        "nevus": -0.40
+      }
+    }
+  },
+
+  "q_body_location": {
+    "category": "general",
+    "text": "Where on your body is this skin condition located?",
+    "type": "single",
+    "answer_options": [
+      "Inner elbows, behind knees, neck, or wrists",
+      "Outer elbows, knees, lower back, or scalp",
+      "Feet, between toes, groin, or warm skin folds",
+      "Hands, fingers, or soles of feet",
+      "Face, ears, trunk, back, or sun-exposed areas"
+    ],
+    "uncertainty_tokens": [],
+    "reason_template": "Anatomical distribution strongly separates flexural eczema/atopic dermatitis, extensor psoriasis, moist-fold tinea, acral warts, and sun-exposed lesions.",
+    "info_gain_targets": ["atopic_dermatitis", "psoriasis", "tinea", "warts", "basal_cell_carcinoma", "melanoma"],
+    "priority_score": 0.78,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Inner elbows, behind knees, neck, or wrists": {
+        "atopic_dermatitis": 0.58,
+        "eczema": 0.35,
+        "psoriasis": -0.25,
+        "warts": -0.30
+      },
+      "Outer elbows, knees, lower back, or scalp": {
+        "psoriasis": 0.58,
+        "seborrheic_keratosis": 0.12,
+        "atopic_dermatitis": -0.25,
+        "tinea": -0.15
+      },
+      "Feet, between toes, groin, or warm skin folds": {
+        "tinea": 0.62,
+        "warts": 0.18,
+        "basal_cell_carcinoma": -0.35,
+        "benign_keratosis": -0.35
+      },
+      "Hands, fingers, or soles of feet": {
+        "warts": 0.52,
+        "eczema": 0.25,
+        "tinea": 0.18,
+        "melanoma": -0.10
+      },
+      "Face, ears, trunk, back, or sun-exposed areas": {
+        "basal_cell_carcinoma": 0.35,
+        "melanoma": 0.25,
+        "benign_keratosis": 0.25,
+        "seborrheic_keratosis": 0.20,
+        "melanocytic_nevus": 0.18,
+        "nevus": 0.18
+      }
+    }
+  },
+
+  "q_duration": {
+    "category": "general",
+    "text": "How long has this spot or rash been present?",
+    "type": "single",
+    "answer_options": [
+      "Less than 1 month",
+      "1–6 months",
+      "6 months to 2 years",
+      "More than 2 years (long-standing)",
+      "Since childhood or birth"
+    ],
+    "uncertainty_tokens": [],
+    "reason_template": "Duration distinguishes acute rashes and recent suspicious growths from long-standing benign moles and keratoses.",
+    "info_gain_targets": ["tinea", "eczema", "melanoma", "melanocytic_nevus", "seborrheic_keratosis"],
+    "priority_score": 0.72,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Less than 1 month": {
+        "tinea": 0.35,
+        "eczema": 0.25,
+        "melanoma": 0.15,
+        "melanocytic_nevus": -0.35,
+        "nevus": -0.35,
+        "seborrheic_keratosis": -0.30
+      },
+      "1–6 months": {
+        "tinea": 0.20,
+        "warts": 0.20,
+        "melanoma": 0.15,
+        "basal_cell_carcinoma": 0.12
+      },
+      "6 months to 2 years": {
+        "basal_cell_carcinoma": 0.20,
+        "warts": 0.15,
+        "psoriasis": 0.15,
+        "benign_keratosis": 0.12
+      },
+      "More than 2 years (long-standing)": {
+        "melanocytic_nevus": 0.28,
+        "nevus": 0.28,
+        "seborrheic_keratosis": 0.28,
+        "psoriasis": 0.22,
+        "atopic_dermatitis": 0.20,
+        "tinea": -0.35,
+        "melanoma": -0.22
+      },
+      "Since childhood or birth": {
+        "melanocytic_nevus": 0.38,
+        "nevus": 0.38,
+        "atopic_dermatitis": 0.25,
+        "melanoma": -0.30,
+        "tinea": -0.35
+      }
+    }
+  },
+
+  "q_prior_treatment": {
+    "category": "fungal",
+    "text": "If you have used any cream or ointment on it, how did the skin respond?",
+    "type": "single",
+    "answer_options": [
+      "Improved with moisturizer or hydrocortisone cream",
+      "Worsened or spread after using hydrocortisone/steroid cream",
+      "Improved with antifungal cream",
+      "Haven't tried any creams yet",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure", "Haven't tried any creams yet"],
+    "reason_template": "Fungal infections often worsen or mask briefly with topical steroids (tinea incognito) and respond to antifungals, whereas eczema improves with moisturizers and hydrocortisone.",
+    "info_gain_targets": ["tinea", "eczema", "atopic_dermatitis", "psoriasis"],
+    "priority_score": 0.78,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Improved with moisturizer or hydrocortisone cream": {
+        "eczema": 0.45,
+        "atopic_dermatitis": 0.45,
+        "psoriasis": 0.20,
+        "tinea": -0.35
+      },
+      "Worsened or spread after using hydrocortisone/steroid cream": {
+        "tinea": 0.65,
+        "eczema": -0.35,
+        "atopic_dermatitis": -0.35
+      },
+      "Improved with antifungal cream": {
+        "tinea": 0.68,
+        "eczema": -0.30,
+        "psoriasis": -0.30
+      },
+      "Haven't tried any creams yet": {},
+      "Not sure": {}
+    }
+  },
+
+  "q_sun_exposure": {
+    "category": "neoplastic",
+    "text": "How much cumulative sun exposure have you had over your lifetime?",
+    "type": "single",
+    "answer_options": [
+      "Very high — outdoor work, sunny climate, or past sunburns/tanning",
+      "Moderate — occasional sun exposure",
+      "Low — mostly indoors with consistent sun protection",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "High lifetime UV exposure increases risk for melanoma, basal cell carcinoma, and solar keratoses.",
+    "info_gain_targets": ["melanoma", "basal_cell_carcinoma", "benign_keratosis"],
+    "priority_score": 0.65,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Very high — outdoor work, sunny climate, or past sunburns/tanning": {
+        "melanoma": 0.25,
+        "basal_cell_carcinoma": 0.30,
+        "benign_keratosis": 0.25,
+        "actinic_keratosis": 0.35,
+        "melanocytic_nevus": -0.08,
+        "nevus": -0.08
+      },
+      "Moderate — occasional sun exposure": {
+        "melanoma": 0.08,
+        "basal_cell_carcinoma": 0.08,
+        "benign_keratosis": 0.08
+      },
+      "Low — mostly indoors with consistent sun protection": {
+        "melanoma": -0.18,
+        "basal_cell_carcinoma": -0.18,
+        "benign_keratosis": -0.15
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_family_history": {
+    "category": "neoplastic",
+    "text": "Does anyone in your immediate family have a history of melanoma or other skin cancer?",
+    "type": "single",
+    "answer_options": [
+      "Yes — melanoma specifically",
+      "Yes — other skin cancer",
+      "No family history",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Family history of melanoma significantly elevates baseline risk when evaluating pigmented lesions.",
+    "info_gain_targets": ["melanoma", "basal_cell_carcinoma", "melanocytic_nevus"],
+    "priority_score": 0.62,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — melanoma specifically": {
+        "melanoma": 0.35,
+        "basal_cell_carcinoma": 0.08
+      },
+      "Yes — other skin cancer": {
+        "basal_cell_carcinoma": 0.20,
+        "melanoma": 0.12
+      },
+      "No family history": {
+        "melanoma": -0.10
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_multiple_lesions": {
+    "category": "general",
+    "text": "Are there multiple similar spots/patches, or is this one isolated lesion?",
+    "type": "single",
+    "answer_options": [
+      "Yes — many similar lesions or widespread patches",
+      "Yes — a few (2–5) in the same area",
+      "No — this is a single isolated spot",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Multiple clustered growths can indicate warts or seborrheic keratoses, whereas melanoma and BCC are typically solitary.",
+    "info_gain_targets": ["seborrheic_keratosis", "warts", "melanoma", "basal_cell_carcinoma", "psoriasis"],
+    "priority_score": 0.68,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — many similar lesions or widespread patches": {
+        "seborrheic_keratosis": 0.35,
+        "psoriasis": 0.28,
+        "atopic_dermatitis": 0.25,
+        "eczema": 0.22,
+        "warts": 0.20,
+        "melanoma": -0.28,
+        "basal_cell_carcinoma": -0.22
+      },
+      "Yes — a few (2–5) in the same area": {
+        "warts": 0.25,
+        "tinea": 0.20,
+        "seborrheic_keratosis": 0.18,
+        "melanoma": -0.10
+      },
+      "No — this is a single isolated spot": {
+        "melanoma": 0.12,
+        "basal_cell_carcinoma": 0.15,
+        "melanocytic_nevus": 0.12,
+        "nevus": 0.12,
+        "atopic_dermatitis": -0.20
+      },
+      "Not sure": {}
+    }
+  },
+
+  "q_pain": {
+    "category": "general",
+    "text": "Is the lesion painful or tender when pressed?",
+    "type": "single",
+    "answer_options": [
+      "Yes — painful spontaneously",
+      "Yes — tender when pressed (e.g., on foot or hand)",
+      "No — painless",
+      "Not sure"
+    ],
+    "uncertainty_tokens": ["Not sure"],
+    "reason_template": "Pressure tenderness can be seen in plantar/palmar warts, inflamed cysts, or dermatofibromas, while moles and keratoses are usually painless.",
+    "info_gain_targets": ["warts", "dermatofibroma", "melanoma", "melanocytic_nevus"],
+    "priority_score": 0.60,
+    "contradicts": {},
+    "red_flag_answers": [],
+    "red_flag_type": null,
+    "evidence": {
+      "Yes — painful spontaneously": {
+        "squamous_cell_carcinoma": 0.18,
+        "eczema": 0.10,
+        "melanocytic_nevus": -0.15,
+        "nevus": -0.15
+      },
+      "Yes — tender when pressed (e.g., on foot or hand)": {
+        "warts": 0.30,
+        "dermatofibroma": 0.30,
+        "actinic_keratosis": 0.15,
+        "melanocytic_nevus": -0.12,
+        "nevus": -0.12
+      },
+      "No — painless": {
+        "melanocytic_nevus": 0.15,
+        "nevus": 0.15,
+        "seborrheic_keratosis": 0.15,
+        "benign_keratosis": 0.15
+      },
+      "Not sure": {}
+    }
+  }
+}
