@@ -1,25 +1,45 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock, ChevronRight, PlusCircle, Activity } from 'lucide-react';
+import { Clock, ChevronRight, PlusCircle, Activity, Shield } from 'lucide-react';
 import './Dashboard.css';
 
-const Dashboard = () => {
+const Dashboard = ({ user }) => {
   const navigate = useNavigate();
   const [scanHistory, setScanHistory] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('skincare_recent_scans');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setScanHistory(parsed);
-        }
-      }
-    } catch {
+    const token = localStorage.getItem('skincare_token');
+    if (!user || !token) {
       setScanHistory([]);
+      return;
     }
-  }, []);
+
+    setLoading(true);
+    fetch('/api/history', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => {
+        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+          setScanHistory(data.data);
+          return;
+        }
+        const saved = localStorage.getItem('skincare_recent_scans');
+        const parsed = saved ? JSON.parse(saved) : [];
+        setScanHistory(Array.isArray(parsed) ? parsed : []);
+      })
+      .catch(() => {
+        try {
+          const saved = localStorage.getItem('skincare_recent_scans');
+          const parsed = saved ? JSON.parse(saved) : [];
+          setScanHistory(Array.isArray(parsed) ? parsed : []);
+        } catch {
+          setScanHistory([]);
+        }
+      })
+      .finally(() => setLoading(false));
+  }, [user]);
 
   const getSeverityClass = (severity) => {
     switch (severity) {
@@ -37,12 +57,34 @@ const Dashboard = () => {
     }
   };
 
+  if (!user) {
+    return (
+      <div className="dashboard-page container fade-in">
+        <div className="empty-state" style={{ marginTop: '3rem' }}>
+          <div className="empty-icon"><Shield size={48} color="var(--primary)" /></div>
+          <h3>Sign in to view your saved scan history</h3>
+          <p className="text-muted">
+            Your saved assessments and consultation records are protected. Sign in with Google to access your history, or run a guest scan.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', marginTop: '1.25rem' }}>
+            <button className="btn btn-primary" onClick={() => navigate('/auth')}>
+              Sign In
+            </button>
+            <button className="btn btn-outline" onClick={() => navigate('/upload')}>
+              Continue as Guest
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="dashboard-page container fade-in">
       <div className="dashboard-header">
         <div>
           <h2>Your Dashboard</h2>
-          <p className="text-muted">Review your recent skin assessments stored in this browser.</p>
+          <p className="text-muted">Review your saved skin assessments and consultation history.</p>
         </div>
         <button className="btn btn-primary" onClick={() => navigate('/upload')}>
           <PlusCircle size={20} /> New Scan

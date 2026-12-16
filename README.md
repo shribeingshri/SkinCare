@@ -100,12 +100,12 @@ Built with **React 19**, **Vite 8**, and **React Router 7** (`src/App.jsx`), org
 | Route | Component | Purpose |
 |---|---|---|
 | `/` | `Landing.jsx` | Project overview, clinical disclaimer, and entry point |
-| `/auth` | `Auth.jsx` | User sign-in and Google OAuth 2.0 flow |
+| `/auth` | `Auth.jsx` | Google OAuth 2.0 sign-in, `/auth/callback` token handling, and guest entry |
 | `/upload` | `Upload.jsx` | Image upload, drag-and-drop, and quality-gated classification |
 | `/consult` | `AdaptiveConsult.jsx` | Interactive Bayesian symptom questionnaire |
 | `/results` | `Results.jsx` | Differential probabilities, Grad-CAM++ heatmap, ABCDE metrics, and guidance |
 | `/doctor` | `Doctor.jsx` | Nearby dermatologist lookup |
-| `/dashboard` | `Dashboard.jsx` | Authenticated user scan history and saved consultations |
+| `/dashboard` | `Dashboard.jsx` | Protected scan history and saved consultations (requires sign-in) |
 
 ---
 
@@ -220,14 +220,21 @@ All routes are mounted in `server/server.js` under `/api`:
 
 ## Training Progress & Visual Reports
 
-Measured results from the repository's training runs:
+Measured results from the repository's initial training runs:
 
 - **10-Class ResNet-18 Baseline** (1,629 held-out test images):
   - Top-1 Accuracy: `72.13%` | Top-3 Accuracy: `93.62%` | Macro F1: `0.6877` | Weighted F1: `0.7208`
 - **10-Class EfficientNet-B3 Primary** (paused at Epoch 7 of 10 fine-tuning on Apple M3 MPS):
   - Epoch 7 Validation Accuracy: `76.99%` | Macro F1: `0.7406` | Top-3 Accuracy: `94.2%`
 
-> **Note:** Large model checkpoints (`*.pth`) and datasets (`server/ml/datasets/`) are excluded from Git via `.gitignore`. Train locally to generate `server/ml/best_model.pth` and `reference_embeddings.npz`.
+### Evaluation Priorities for Skin Screening
+
+Because SkinCare AI is a **screening aid only** (never a diagnostic tool), aggregate accuracy alone is insufficient. Ongoing evaluation focuses on:
+1. **Independent Held-Out Evaluation:** Completing full 10-epoch training and evaluating `EfficientNet-B3` on an independent, non-overlapping test split rather than relying on partial validation checkpoints.
+2. **Per-Condition Recall for Serious Conditions:** Prioritizing sensitivity (recall) and false-negative analysis for high-risk classes such as `melanoma` and `basal_cell_carcinoma` over overall accuracy.
+3. **Stratified Performance Across Skin Tones & Image Conditions:** Measuring model calibration and recall across diverse skin tones (e.g., Fitzpatrick skin types) and real-world lighting/camera conditions.
+
+> **Reproducible Model Setup:** Large model checkpoints (`*.pth`), `reference_embeddings.npz`, and datasets (`server/ml/datasets/`) are excluded from Git via `.gitignore`. If `best_model.pth` is not present, `predict.py` and `/api/analyze/classify` return a clear, structured error (`Model weights not found... Run training.py first.`) rather than fabricating predictions. Train locally using the commands below to generate `best_model.pth`, `calibration_temperature.json`, `reference_embeddings.npz`, and evaluation reports.
 
 ### Training & Evaluation Artifacts
 
@@ -369,8 +376,8 @@ python3 server/ml/tests/test_pipeline.py
 
 ## Current Limitations & Roadmap
 
-- **Checkpoint Alignment:** `server/ml/calibration_temperature.json` and `server/ml/reports/benchmark.json` currently record a `state_dict` shape mismatch (`[4, 1536]` vs `[10, 1536]`) from transitioning from a 4-class checkpoint to the 10-class `EfficientNet-B3` model; re-running `training.py`, `calibration.py`, and `benchmark.py` on the 10-class dataset resolves this.
-- **Model Weights Excluded:** `best_model.pth` and `reference_embeddings.npz` are gitignored due to file size and must be trained locally before live CNN inference.
+- **Model Weights Excluded:** `best_model.pth` and `reference_embeddings.npz` are gitignored due to file size and must be trained locally before live CNN inference (`calibration_temperature.json` and `benchmark.json` are marked `skipped: true` until 10-class weights are generated).
+- **Independent & Stratified Evaluation:** Complete 10-epoch `EfficientNet-B3` training and publish per-class recall (especially for `melanoma` and `basal_cell_carcinoma`) and skin-tone stratified metrics.
 - **UI Screenshots:** Live application screenshots are not yet included in `docs/` and can be captured once `npm install` is run in both root and `server/`.
 
 ---

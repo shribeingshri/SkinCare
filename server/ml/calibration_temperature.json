@@ -1,5 +1,5 @@
 {
   "temperature": 1.0,
   "skipped": true,
-  "reason": "Error(s) in loading state_dict for EfficientNet:\n\tsize mismatch for classifier.1.weight: copying a param with shape torch.Size([4, 1536]) from checkpoint, the shape in current model is torch.Size([10, 1536]).\n\tsize mismatch for classifier.1.bias: copying a param with shape torch.Size([4]) from checkpoint, the shape in current model is torch.Size([10])."
+  "reason": "10-class model weights (best_model.pth) not yet generated. Run training.py and calibration.py to calibrate."
 }
